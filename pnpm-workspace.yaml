@@ -1,3 +1,23 @@
+# pnpm packs bundled dependencies from a hoisted node_modules.
+nodeLinker: hoisted
+
 onlyBuiltDependencies:
   - electron
   - esbuild
+
+overrides:
+  # Keep the packed native tools on a patched tar release. The corresponding
+  # manifest patches below keep the bundled dependency ranges consistent.
+  '@mapbox/node-pre-gyp>tar': '8.1.7'
+  'node-gyp>tar': '8.1.7'
+  'clang-format>glob': '-'
+  'css-what@<8.1.0': '8.1.0'
+  'external-editor>tmp': '0.2.7'
+  'ignore-walk>minimatch': '11.0.10'
+  'typedoc>minimatch': '11.0.10'
+
+patchedDependencies:
+  '@mapbox/node-pre-gyp@2.0.3': patches/mapbox-node-pre-gyp-tar.patch
+  'clang-format@1.8.0': patches/clang-format-glob.patch
+  'node-gyp@12.4.0': patches/node-gyp-tar.patch
+  'typedoc@0.28.20': patches/typedoc-minimatch.patch

@@ -1,0 +1,46 @@
+--- a/lib/install.js
++++ b/lib/install.js
+@@ -5,7 +5,7 @@
+ const { backOff } = require('exponential-backoff')
+ const tar = require('tar')
+ const path = require('path')
+-const { Transform, promises: { pipeline } } = require('stream')
++const { Transform, promises: { finished, pipeline } } = require('stream')
+ const crypto = require('crypto')
+ const log = require('./log')
+ const semver = require('semver')
+@@ -231,12 +231,17 @@
+                 contentShasums[filename] = checksum
+                 log.verbose('content checksum', filename, checksum)
+               }),
+-              tar.extract({
+-                strip: 1,
+-                cwd: tarExtractDir,
+-                filter: isValid,
+-                onwarn
+-              })
++              async (archive) => {
++                await tar.extract({
++                  input: archive.iterator({ destroyOnReturn: false }),
++                  strip: 1,
++                  cwd: tarExtractDir,
++                  filter: isValid,
++                  onwarn
++                })
++                // Include any bytes after the end of the tar archive in the checksum.
++                await finished(archive.resume())
++              }
+             )
+           } catch (err) {
+           // something went wrong downloading the tarball?
+--- a/package.json
++++ b/package.json
+@@ -28,7 +28,7 @@
+     "nopt": "^9.0.0",
+     "proc-log": "^6.0.0",
+     "semver": "^7.3.5",
+-    "tar": "^7.5.4",
++    "tar": "^8.0.2",
+     "tinyglobby": "^0.2.12",
+     "undici": "^6.25.0",
+     "which": "^6.0.0"

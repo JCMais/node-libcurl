@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Breaking Change
 
 ### Fixed
+- Removed vulnerable glob dependencies from consumer installs and bundled patched archive extraction dependencies for the native installer and source builds.
+- Updated development dependencies to address npm audit findings.
 
 ### Added
 
