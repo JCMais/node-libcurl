@@ -125,29 +125,6 @@ if ($ElectronVersion) {
 }
 
 
-# Get node-gyp version from package.json
-$packageJson = Get-Content -Raw -Path "package.json" | ConvertFrom-Json
-$nodeGypVersion = $null
-
-if ($packageJson.devDependencies -and $packageJson.devDependencies.'node-gyp') {
-    $nodeGypVersion = $packageJson.devDependencies.'node-gyp'
-} elseif ($packageJson.dependencies -and $packageJson.dependencies.'node-gyp') {
-    $nodeGypVersion = $packageJson.dependencies.'node-gyp'
-}
-
-if ($nodeGypVersion) {
-    Write-Host "node-gyp version from package.json: $nodeGypVersion" -ForegroundColor Cyan
-} else {
-    Write-Host "node-gyp version not found in package.json, using latest" -ForegroundColor Yellow
-    $nodeGypVersion = "latest"
-}
-
-# https://github.com/nodejs/node-gyp/blob/main/docs/Force-npm-to-use-global-node-gyp.md
-Write-Host "Installing node-gyp@$nodeGypVersion..." -ForegroundColor Blue
-npm install --global node-gyp@$nodeGypVersion
-$globalNodeGypPath = Join-Path (npm prefix -g) "node_modules\node-gyp\bin\node-gyp.js"
-Write-Host "Set node-gyp path to ${globalNodeGypPath}"
-
 # Remove 'v' prefix from target if present
 $target = $target -replace '^v', ''
 
@@ -160,7 +137,6 @@ $env:npm_config_build_from_source = "true"
 $env:npm_config_runtime = $runtime
 $env:npm_config_dist_url = $dist_url
 $env:npm_config_target = $target
-$env:npm_config_node_gyp = $globalNodeGypPath
 
 # Disable LTO/ThinLTO for the addon build. Node 26 ships with
 # enable_thin_lto=true baked into process.config because the Node binary

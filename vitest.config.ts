@@ -5,10 +5,6 @@ export default defineConfig({
     globalSetup: ['./test/globalSetup.ts'],
     testTimeout: 60000,
     pool: 'forks',
-    poolOptions: {
-      forks: {
-        execArgv: ['--expose-gc'],
-      },
-    },
+    execArgv: ['--expose-gc'],
   },
 })

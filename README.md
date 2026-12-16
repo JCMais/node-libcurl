@@ -498,7 +498,7 @@ An important note about building the addon on Windows is that we have to do some
 
 #### Note on outdated node-gyp version
 
-NPM has its own internal version of `node-gyp`, which may not be the most up-to-date version. If you see an output like this:
+Current releases use the `node-gyp` bundled with node-libcurl for source installs. Older releases can pick up the package manager's internal version. An affected install shows output like:
 ```
 [info] it worked if it ends with ok
 [info] using node-pre-gyp@2.0.0
@@ -528,7 +528,7 @@ D:\Software\Microsoft Visual Studio\2019\Community\MSBuild\Microsoft\VC\v160\Mic
 r-windows\brotli\brotli.vcxproj]
 ```
 
-The only solution to this is to install a globally available node-gyp version:
+To override the selected version, install a compatible `node-gyp` globally:
 ```powershell
 npm install --global node-gyp@latest
 ```

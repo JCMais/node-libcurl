@@ -35,6 +35,4 @@
     "GetSignature",
     "SetSignature"
   ]
-  // "gaID": "UA-11343647-11",
-  // "plugin": ["typedoc-plugin-ga"]
 }

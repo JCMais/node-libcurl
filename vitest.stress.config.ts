@@ -6,10 +6,6 @@ export default defineConfig({
     // No globalSetup — the stress test brings its own minimal HTTP server.
     testTimeout: 120_000,
     pool: 'forks',
-    poolOptions: {
-      forks: {
-        execArgv: ['--expose-gc'],
-      },
-    },
+    execArgv: ['--expose-gc'],
   },
 })

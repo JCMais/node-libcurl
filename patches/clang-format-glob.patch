@@ -1,0 +1,21 @@
+--- a/index.js
++++ b/index.js
+@@ -6,7 +6,7 @@
+ const path = require('path');
+ const resolve = require('resolve').sync;
+ const spawn = require('child_process').spawn;
+-const glob = require('glob');
++const {glob} = fs;
+ const async = require('async');
+ 
+ const VERSION = require('./package.json').version;
+--- a/package.json
++++ b/package.json
+@@ -24,7 +24,6 @@
+   "license": "Apache-2.0",
+   "dependencies": {
+     "async": "^3.2.3",
+-    "glob": "^7.0.0",
+     "resolve": "^1.1.6"
+   }
+ }
