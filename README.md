@@ -262,7 +262,7 @@ The latest version of this package has prebuilt binaries (thanks to [node-pre-gy
 And on the following platforms:
 * Linux 64 bits & ARM64 & Alpine (musl, 64 bits)
 * macOS 64 bits (Intel) & ARM64 (M1+)
-* Windows 64 bits
+* Windows x64 & ARM64 (Node.js only on ARM64)
 
 Installing with `yarn add node-libcurl` or `npm install node-libcurl` should download a prebuilt binary and no compilation will be needed. However if you are trying to install on `nw.js` or `electron` additional steps will be required, check their corresponding section below.
 

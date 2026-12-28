@@ -58,6 +58,7 @@ jobs:
           - ubuntu-24.04-arm
           - alpine
           - windows-2025
+          - windows-11-arm
         libcurl-release:
           - ${{ needs.config.outputs.latest-libcurl-release }}
         node:
